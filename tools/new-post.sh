@@ -6,18 +6,25 @@ B=$'\e[1m'; R=$'\e[0m'; ACC=$'\e[38;5;131m'; DIM=$'\e[2m'
 
 # 섹션의 정렬키를 조상 weight 체인으로 만든다 (예: foundations/information-theory -> "01.04.")
 seckey() {
-  local root="$1" rel="$2" key="" part w
-  # p는 root 확장 뒤에 잡아야 한다 — local은 모든 단어를 먼저 확장하므로
-  # 한 줄에 쓰면 $root 가 아직 비어 있다.
+  # 결과를 전역 변수 SECKEY에 담는다 — $(...) 서브셸과 grep을 쓰지 않아
+  # Windows Git Bash에서도 분류가 많을 때 느려지지 않는다.
+  local root="$1" rel="$2" key="" part w line
   local p="content/$root"
   local oldifs="$IFS"; IFS='/'
-  for part in $rel; do
-    p="$p/$part"
-    w=$(grep -m1 '^weight:' "$p/_index.md" 2>/dev/null | tr -dc '0-9')
-    key="${key}$(printf '%02d' "${w:-99}")."
-  done
+  local parts=($rel)
   IFS="$oldifs"
-  printf '%s' "$key"
+  for part in "${parts[@]}"; do
+    p="$p/$part"
+    w=99
+    if [ -f "$p/_index.md" ]; then
+      while IFS= read -r line || [ -n "$line" ]; do
+        line=${line%$'\r'}
+        if [[ $line =~ ^weight:[[:space:]]*([0-9]+) ]]; then w=${BASH_REMATCH[1]}; break; fi
+      done < "$p/_index.md"
+    fi
+    printf -v key '%s%02d.' "$key" "$((10#$w))"
+  done
+  SECKEY=$key
 }
 
 # 해당 섹션에서 다음에 쓸 2자리 번호 (기존 "NN. " 폴더의 최댓값 + 1)
@@ -40,6 +47,7 @@ echo "  ${ACC}2${R}) Investment"
 echo "  ${ACC}3${R}) Dev Blog"
 echo
 read -rp "  선택 (1/2/3): " KIND
+KIND=${KIND//[$'\r' ]/}
 echo
 
 if [ "$KIND" = "2" ]; then
@@ -49,7 +57,7 @@ if [ "$KIND" = "2" ]; then
   while IFS= read -r rel; do CATS+=("$rel"); done < <(
     find "content/$ROOT" -mindepth 2 -maxdepth 2 -name "_index.md" | sed 's|/_index.md$||' | while IFS= read -r d; do
       rel="${d#content/$ROOT/}"
-      printf '%s\t%s\n' "$(seckey "$ROOT" "$rel")" "$rel"
+      seckey "$ROOT" "$rel"; printf '%s\t%s\n' "$SECKEY" "$rel"
     done | sort | cut -f2
   )
   echo "  ${B}카테고리${R}"
@@ -57,6 +65,7 @@ if [ "$KIND" = "2" ]; then
   for c in "${CATS[@]}"; do printf "  ${ACC}%2d${R}) %s\n" "$i" "$c"; i=$((i+1)); done
   echo
   read -rp "  카테고리 번호: " CI
+  CI=${CI//[$'\r' ]/}
   CAT="${CATS[$((CI-1))]}"
   [ -z "$CAT" ] && { echo "  잘못된 번호 — 취소"; read -n1 -srp ""; exit 1; }
 
@@ -84,7 +93,7 @@ elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ]; then
   while IFS= read -r rel; do CATS+=("$rel"); done < <(
     find "content/$ROOT" -mindepth "$MIND" -name "_index.md" | sed 's|/_index.md$||' | while IFS= read -r d; do
       rel="${d#content/$ROOT/}"
-      printf '%s\t%s\n' "$(seckey "$ROOT" "$rel")" "$rel"
+      seckey "$ROOT" "$rel"; printf '%s\t%s\n' "$SECKEY" "$rel"
     done | sort | cut -f2
   )
 
@@ -93,6 +102,7 @@ elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ]; then
   for c in "${CATS[@]}"; do printf "  ${ACC}%2d${R}) %s\n" "$i" "$c"; i=$((i+1)); done
   echo
   read -rp "  카테고리 번호: " CI
+  CI=${CI//[$'\r' ]/}
   CAT="${CATS[$((CI-1))]}"
   [ -z "$CAT" ] && { echo "  잘못된 번호 — 취소"; read -n1 -srp ""; exit 1; }
 
