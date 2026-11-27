@@ -203,7 +203,21 @@
   }
 
   // KaTeX가 있는 글은 수식 렌더 뒤에(scripts.html의 onload), 없는 글은 바로 실행
-  window.siteAfterMath = function () { bindEquations(); };
+  // 가로로 넘치는 디스플레이 수식에 표시 클래스 → 오른쪽이 흐려져 잘렸다는 걸 알린다. 끝까지 밀면 사라짐.
+  function markOverflow() {
+    document.querySelectorAll('.post-content .katex-display').forEach(function (k) {
+      var over = k.scrollWidth > k.clientWidth + 2;
+      k.classList.toggle('is-overflow', over);
+      if (over && !k._ovBound) {
+        k._ovBound = true;
+        k.addEventListener('scroll', function () {
+          k.classList.toggle('at-end', k.scrollLeft + k.clientWidth >= k.scrollWidth - 2);
+        }, { passive: true });
+      }
+    });
+  }
+  window.siteAfterMath = function () { bindEquations(); markOverflow(); };
+  window.addEventListener('resize', function () { clearTimeout(window._ovT); window._ovT = setTimeout(markOverflow, 150); });
   bindFootnotes();
   bindCites();
 

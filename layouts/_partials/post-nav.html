@@ -1,28 +1,43 @@
-{{- /* 시리즈 목록 + 이전/다음 글.
-       시리즈 폴더(is-series) 안의 글이면 폴더명 "01. ..." 순서로 시리즈 목록을 보여 준다.
-       시리즈가 3편 이하면 목록이 이전/다음을 겸하므로 이전/다음은 생략한다.
-       그 밖의 글(Investment, Dev Blog 등)은 같은 섹션 안에서 날짜순 이전/다음만 보인다. */ -}}
+{{- /* 글 끝 탐색: 분류(또는 시리즈) 목록 + 이전/다음 글.
+       - 분류 폴더(is-series: 섹션 아래 2단 이상)의 글은 폴더명 "01. ..." 순서로 목록을 보여 준다.
+         그 폴더 _index.md 에 series: true 가 있으면 "시리즈"로, 아니면 "같은 분류의 글"로 부른다.
+         series: true 이고 total 이 있으면 "N편 중 M편 공개"를 함께 적는다 (공개 글이 1편이어도 보인다).
+       - 이전/다음 글은 같은 분류에서 고르고, 같은 분류에 다른 글이 없으면
+         대분류 → 탭 순으로 범위를 넓혀 날짜순으로 고른다. 범위가 넓어지면 라벨에 범위를 적는다. */ -}}
 {{- $p := .Parent -}}
-{{- $inSeries := and $p (partial "is-series.html" $p) -}}
-{{- $list := slice -}}
-{{- if $inSeries }}{{ $list = sort $p.RegularPages "File.Path" }}{{ else }}{{ $list = .CurrentSection.RegularPages.ByDate }}{{ end -}}
+{{- $inCat := and $p (partial "is-series.html" $p) -}}
+{{- $isSeries := and $inCat $p.Params.series -}}
+{{- $catList := slice -}}
+{{- if $inCat }}{{ $catList = sort $p.RegularPages "File.Path" }}{{ end -}}
 
-{{- if and $inSeries (gt (len $list) 1) }}
-<nav class="series" aria-label="시리즈">
+{{- if or (gt (len $catList) 1) $isSeries }}
+<nav class="series" aria-label="{{ if $isSeries }}시리즈{{ else }}같은 분류의 글{{ end }}">
   <div class="series-head">
-    <span class="series-kicker">시리즈</span>
+    <span class="series-kicker">{{ if $isSeries }}시리즈{{ else }}같은 분류의 글{{ end }}</span>
     <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-    <span class="series-count">{{ len $list }}편</span>
+    <span class="series-count">{{ with and $isSeries $p.Params.total }}{{ . }}편 중 {{ len $catList }}편 공개{{ else }}{{ len $catList }}편{{ end }}</span>
   </div>
   <ol>
-    {{- range $list }}
+    {{- range $catList }}
     <li{{ if eq .RelPermalink $.RelPermalink }} class="current" aria-current="page"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{- end }}
   </ol>
 </nav>
 {{- end }}
 
-{{- if not (and $inSeries (le (len $list) 3)) }}
+{{- /* 이전/다음 범위 고르기 */ -}}
+{{- $scope := "" }}{{ $list := slice -}}
+{{- if $inCat }}{{ $list = $catList }}{{ else }}{{ $list = .CurrentSection.RegularPages.ByDate }}{{ end -}}
+{{- if lt (len $list) 2 }}
+  {{- with $p }}{{ with .Parent }}{{ if and (not .IsHome) (ne .RelPermalink $.FirstSection.RelPermalink) }}
+    {{- if gt (len .RegularPagesRecursive) 1 }}{{ $list = .RegularPagesRecursive.ByDate }}{{ $scope = .Title }}{{ end -}}
+  {{- end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if lt (len $list) 2 }}{{ $list = .FirstSection.RegularPagesRecursive.ByDate }}{{ $scope = .FirstSection.Title }}{{ end -}}
+{{- /* 분류 목록이 3편 이하로 이미 전부 보이면 같은 범위의 이전/다음은 생략 */ -}}
+{{- $skip := and (not $scope) (gt (len $catList) 1) (le (len $catList) 3) -}}
+
+{{- if not $skip }}
 {{- $idx := -1 -}}
 {{- range $i, $e := $list }}{{ if eq $e.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
 {{- $prev := "" }}{{ $next := "" -}}
@@ -31,10 +46,10 @@
 {{- if or $prev $next }}
 <nav class="prev-next" aria-label="이전·다음 글">
   {{- with $prev }}
-  <a class="pn prev" href="{{ .RelPermalink }}"><span class="pn-label">← 이전 글</span><span class="pn-title">{{ .Title }}</span></a>
+  <a class="pn prev" href="{{ .RelPermalink }}"><span class="pn-label">← {{ with $scope }}{{ . }}의 {{ end }}이전 글</span><span class="pn-title">{{ .Title }}</span></a>
   {{- else }}<span></span>{{ end }}
   {{- with $next }}
-  <a class="pn next" href="{{ .RelPermalink }}"><span class="pn-label">다음 글 →</span><span class="pn-title">{{ .Title }}</span></a>
+  <a class="pn next" href="{{ .RelPermalink }}"><span class="pn-label">{{ with $scope }}{{ . }}의 {{ end }}다음 글 →</span><span class="pn-title">{{ .Title }}</span></a>
   {{- end }}
 </nav>
 {{- end }}

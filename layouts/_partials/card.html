@@ -6,12 +6,11 @@
 {{- if not $label }}{{ with .Params.tags }}{{ $label = index . 0 }}{{ end }}{{ end -}}
 <article class="card">
   <a class="card-link" href="{{ .RelPermalink }}">
-    <div class="card-thumb">
+    <div class="card-thumb{{ if not $cover }} is-fallback{{ end }}">
       {{- if $cover }}
       <img src="{{ $cover }}" alt="" loading="lazy" decoding="async">
       {{- else }}
       <div class="thumb-fallback" aria-hidden="true">
-        <span class="tf-sec">{{ .FirstSection.Title }}</span>
         <span class="tf-title">{{ $label | default .FirstSection.Title }}</span>
       </div>
       {{- end }}

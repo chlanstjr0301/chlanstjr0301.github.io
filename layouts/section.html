@@ -14,7 +14,8 @@
 {{- /* 분류 칩: 시리즈 페이지면 형제 시리즈, 아니면 하위 분류. 글이 없는 분류도 0으로 보여 준다 */}}
 {{- $base := . }}{{ if $series }}{{ $base = .Parent }}{{ end }}
 {{- $chips := slice }}
-{{- range $base.Sections }}{{ $chips = $chips | append . }}{{ end }}
+{{- range $base.Sections }}{{ if .RegularPagesRecursive }}{{ $chips = $chips | append . }}{{ end }}{{ end }}
+{{- range $base.Sections }}{{ if not .RegularPagesRecursive }}{{ $chips = $chips | append . }}{{ end }}{{ end }}
 {{- with $chips }}
 <nav class="chips" aria-label="분류">
   <a class="chip{{ if eq $.RelPermalink $base.RelPermalink }} active{{ end }}" href="{{ $base.RelPermalink }}">전체<span class="n">{{ len $base.RegularPagesRecursive }}</span></a>
