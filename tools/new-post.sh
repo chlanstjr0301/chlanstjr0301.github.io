@@ -91,7 +91,15 @@ elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ]; then
   # (예: probability-statistics 는 linear-regression 을 품으면서 글도 10편 갖는다)
   CATS=()
   while IFS= read -r rel; do CATS+=("$rel"); done < <(
-    find "content/$ROOT" -mindepth "$MIND" -name "_index.md" | sed 's|/_index.md$||' | while IFS= read -r d; do
+    { find "content/$ROOT" -mindepth "$MIND" -name "_index.md"
+      # quant 대분류 중 하위 분류가 없는 것(예: paper-review)은 대분류 자체에 글을 둔다
+      if [ "$ROOT" = "quant" ]; then
+        for t in content/quant/*/; do
+          [ -f "$t/_index.md" ] || continue
+          ls "$t"*/_index.md >/dev/null 2>&1 || echo "${t}_index.md"
+        done
+      fi
+    } | sed 's|//|/|; s|/_index.md$||' | while IFS= read -r d; do
       rel="${d#content/$ROOT/}"
       seckey "$ROOT" "$rel"; printf '%s\t%s\n' "$SECKEY" "$rel"
     done | sort | cut -f2
