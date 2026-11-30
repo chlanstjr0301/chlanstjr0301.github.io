@@ -144,6 +144,7 @@ Quant Blog가 "개념·이론 정리"라면 Dev Blog는 **"만든 것과 깨진 
 | `server-infra/` | 서버·인프라 운영 |
 | `python/` | Python |
 | `java/` | Java |
+| `cpp/` | C++ |
 
 **`tags`도 채울 것.** 폴더는 글 하나에 하나뿐이지만 기술은 여러 개라,
 `tags: [Python, DuckDB, Linux]`처럼 관련된 걸 다 넣으면 `/tags/`에서 모아 볼 수 있다.
