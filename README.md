@@ -8,6 +8,7 @@ https://chlanstjr0301.github.io
 | 탭 | 폴더 | 담는 글 |
 |---|---|---|
 | Dev Blog | `content/dev/` | Backend · Server/Infra · Python · Java · C++ |
+| Math | `content/math/` | CSAT(수능) · High School · Middle School — 문제 풀이 |
 | Quant Blog | `content/quant/` | 수학·통계, 금융공학, 밸류에이션 이론 정리 |
 | Investment | `content/investment/` | Industry Analysis · Energy · Interesting Data · Guru Study · History Study · Thought (분류 폴더 아래에 `날짜-이름` 폴더) |
 | Project | `content/projects.md` | 프로젝트 소개 |

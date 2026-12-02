@@ -40,7 +40,7 @@ titleCaseStyle = "none"
   description = "Be guided by beauty."
   github = "https://github.com/chlanstjr0301"
   # 홈 '최근 포스트'·전체 글 목록에 모으는 섹션
-  mainSections = ["dev", "quant", "investment"]
+  mainSections = ["dev", "quant", "investment", "math"]
   homeRecent = 6
   # 카드 대신 "제목·요약·날짜" 줄 목록을 쓰는 섹션 (그림 없는 글이 많은 곳)
   rowSections = ["dev", "investment"]
@@ -71,15 +71,20 @@ titleCaseStyle = "none"
     pageRef = "/investment"
     weight = 3
   [[menus.main]]
+    identifier = "math"
+    name = "Math"
+    pageRef = "/math"
+    weight = 4
+  [[menus.main]]
     identifier = "projects"
     name = "Project"
     pageRef = "/projects"
-    weight = 4
+    weight = 5
   [[menus.main]]
     identifier = "about"
     name = "About"
     pageRef = "/about"
-    weight = 5
+    weight = 6
 
 # giscus 댓글 — 글 front matter에 comments: false 를 쓰면 그 글만 끈다
 [params.giscus]

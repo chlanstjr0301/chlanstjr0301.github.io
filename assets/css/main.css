@@ -591,3 +591,6 @@ details.callout[open] > summary.callout-title { margin-bottom: .35em !important;
   -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
           mask-image: linear-gradient(to right, #000 85%, transparent);
 }
+
+/* 썸네일은 그림 위쪽 기준으로 자른다 (문제지·문서 스캔은 제목이 위에 있다) */
+.card-thumb img, .row-thumb { object-position: top; }

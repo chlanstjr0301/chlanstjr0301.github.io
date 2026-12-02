@@ -45,8 +45,9 @@ echo
 echo "  ${ACC}1${R}) Quant Blog"
 echo "  ${ACC}2${R}) Investment"
 echo "  ${ACC}3${R}) Dev Blog"
+echo "  ${ACC}4${R}) Math"
 echo
-read -rp "  선택 (1/2/3): " KIND
+read -rp "  선택 (1/2/3/4): " KIND
 KIND=${KIND//[$'\r' ]/}
 echo
 
@@ -81,9 +82,9 @@ if [ "$KIND" = "2" ]; then
   # 날짜는 폴더 정렬용 — URL에는 이름만 쓴다
   sed -i "0,/^slug: ''/s//slug: '${NAME}'/" "$FILE"
 
-elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ]; then
+elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ] || [ "$KIND" = "4" ]; then
   # quant는 대분류/소분류 2단이라 글이 3단부터, dev는 flat이라 2단부터 놓인다.
-  if [ "$KIND" = "3" ]; then ROOT="dev"; MIND=2; else ROOT="quant"; MIND=3; fi
+  if [ "$KIND" = "3" ]; then ROOT="dev"; MIND=2; elif [ "$KIND" = "4" ]; then ROOT="math"; MIND=2; else ROOT="quant"; MIND=3; fi
 
   # 글을 담을 수 있는 섹션을 구조 순서(weight)대로 나열한다.
   # quant 대분류(content/quant/X/)는 제외 — 글은 하위 섹션에만 둔다. dev는 flat이라 전부 대상.
@@ -145,7 +146,7 @@ elif [ "$KIND" = "1" ] || [ "$KIND" = "3" ]; then
   FILE="content/${ROOT}/${CAT}/${NUM}. ${NAME}/index.md"
 
 else
-  echo "  1~3 중에서 입력 — 취소"; read -n1 -srp ""; exit 1
+  echo "  1~4 중에서 입력 — 취소"; read -n1 -srp ""; exit 1
 fi
 
 echo
