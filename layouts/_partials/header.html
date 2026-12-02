@@ -3,15 +3,8 @@
     <a class="brand" href="/">{{ site.Title }}</a>
     <nav class="site-nav" aria-label="주 메뉴">
       {{- range site.Menus.main }}
-      {{- /* 글이 0편인 탭은 숨긴다 — 첫 글이 올라오면 저절로 나타난다.
-             Project는 data/projects.yaml 이 비어 있으면 숨긴다. About은 항상 보인다. */}}
-      {{- $show := true }}
-      {{- with site.GetPage (printf "/%s" .Identifier) }}{{ if eq .Kind "section" }}{{ $show = gt (len .RegularPagesRecursive) 0 }}{{ end }}{{ end }}
-      {{- if eq .Identifier "projects" }}{{ $show = gt (len (hugo.Data.projects.projects | default slice)) 0 }}{{ end }}
-      {{- if $show }}
       {{- $active := or (eq $.Section .Identifier) (eq $.RelPermalink .URL) }}
       <a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
-      {{- end }}
       {{- end }}
     </nav>
     <button type="button" class="icon-btn search-btn" id="search-open" aria-label="검색 (Ctrl+K)" title="검색 (Ctrl+K)">

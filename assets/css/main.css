@@ -236,8 +236,6 @@ img { max-width: 100%; height: auto; }
 }
 .post-content img { display: block; margin: 1.6em auto; border-radius: 6px; }
 [data-theme="dark"] .post-content img { background: #fff; }
-[data-theme="dark"] .post-content img, [data-theme="dark"] .card-thumb img { filter: brightness(.86) contrast(1.05); }
-[data-theme="dark"] .card:hover .card-thumb img { filter: none; }
 .post-content { counter-reset: fig; }
 .post-content figure { margin: 1.8em 0; counter-increment: fig; }
 .post-content figure img { margin-bottom: .6em; }
@@ -400,7 +398,6 @@ img { max-width: 100%; height: auto; }
   flex: none; width: 128px; aspect-ratio: 16 / 9; object-fit: cover;
   border-radius: 6px; border: 1px solid var(--line); background: #fff;
 }
-[data-theme="dark"] .row-thumb { filter: brightness(.86) contrast(1.05); }
 @media (max-width: 560px) { .row-thumb { width: 88px; } .row-link { gap: 14px; } }
 .archive-year { margin-top: 8px; }
 .archive-year .sub-head { margin-top: 36px; }
