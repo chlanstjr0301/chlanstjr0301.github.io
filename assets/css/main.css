@@ -189,10 +189,9 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- post ---------- */
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
-.post { width: 100%; max-width: 740px; margin: 0; }
+.post { width: 100%; max-width: 740px; margin: 0 auto; }
 @media (min-width: 1200px) {
-  .post-layout.has-toc { grid-template-columns: minmax(0, 740px) 220px; gap: 56px; justify-content: center; }
-  .post-layout.has-toc .post { margin: 0; }
+
 }
 .post-head { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .post-head h1 { font-size: clamp(24px, 5.6vw, 30px); line-height: 1.3; font-weight: 700; letter-spacing: -0.025em; margin: 10px 0 12px; }
@@ -320,12 +319,8 @@ img { max-width: 100%; height: auto; }
 
 /* 목차 */
 .toc { display: none; }
-@media (min-width: 1200px) {
-  .toc {
-    display: block; position: sticky; top: 92px; align-self: start;
-    max-height: calc(100vh - 120px); overflow-y: auto;
-    font-size: 13.5px; line-height: 1.5;
-  }
+@media (min-width: 1100px) {
+  .toc { display: block; }
   .toc-mobile { display: none; }
 }
 .toc-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
@@ -344,7 +339,7 @@ img { max-width: 100%; height: auto; }
 .toc-mobile a { color: var(--muted); line-height: 1.9; }
 
 /* ---------- About 등 단독 페이지 ---------- */
-.page { max-width: 740px; margin: 0; }
+.page { max-width: 740px; margin: 0 auto; }
 .social-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2em 0; }
 .social-btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -591,3 +586,48 @@ details.callout[open] > summary.callout-title { margin-bottom: .35em !important;
 
 /* 썸네일은 그림 위쪽 기준으로 자른다 (문제지·문서 스캔은 제목이 위에 있다) */
 .card-thumb img, .row-thumb { object-position: top; }
+
+/* ===== 목차: 오른쪽 가장자리의 세로 막대 → 마우스를 올리면 펼침 =====
+   접힌 상태: 제목마다 짧은 가로 눈금(하위 제목은 더 짧게), 지금 읽는 절은 강조색.
+   펼친 상태: 눈금 자리에 제목 글자가 나타나는 패널. 키보드 포커스로도 펼쳐진다. */
+@media (min-width: 1100px) {
+  .toc {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 30;
+    max-height: 70vh; overflow: hidden auto; scrollbar-width: none;
+    padding: 10px 8px; border: 1px solid transparent; border-radius: 10px;
+    font-size: 0; line-height: 1;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc .toc-title { display: none; }
+  .toc ul, .toc > nav > ul { list-style: none; margin: 0; padding: 0; border: 0; }
+  .toc li { margin: 0; }
+  .toc a {
+    display: flex; justify-content: flex-end; align-items: center;
+    min-height: 12px; padding: 0; margin: 0; border: 0;
+    color: var(--muted); font-weight: 400; text-decoration: none;
+  }
+  .toc a::after {
+    content: ""; flex: none; width: 16px; height: 2px; border-radius: 1px;
+    background: color-mix(in srgb, var(--muted) 55%, transparent);
+  }
+  .toc ul ul a::after { width: 10px; }
+  .toc ul ul ul a::after { width: 6px; }
+  .toc a.active::after { background: var(--accent); width: 22px; }
+  .toc ul ul a.active::after { width: 16px; }
+
+  /* 펼침 */
+  .toc:hover, .toc:focus-within {
+    width: 280px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5;
+    background: var(--bg); border-color: var(--line);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+  }
+  [data-theme="dark"] .toc:hover, [data-theme="dark"] .toc:focus-within { box-shadow: 0 8px 28px rgba(0, 0, 0, .55); }
+  .toc:hover .toc-title, .toc:focus-within .toc-title { display: block; font-size: 13px; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+  .toc:hover a, .toc:focus-within a { display: block; padding: 3px 0; min-height: 0; }
+  .toc:hover ul ul a, .toc:focus-within ul ul a { padding-left: 12px; }
+  .toc:hover ul ul ul a, .toc:focus-within ul ul ul a { padding-left: 24px; }
+  .toc:hover a::after, .toc:focus-within a::after { display: none; }
+  .toc:hover a:hover, .toc:focus-within a:hover { color: var(--fg); }
+  .toc:hover a.active, .toc:focus-within a.active { color: var(--accent); font-weight: 600; }
+}
