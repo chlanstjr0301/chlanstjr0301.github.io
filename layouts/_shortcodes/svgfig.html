@@ -1,0 +1,20 @@
+{{- /* 페이지 번들의 SVG를 인라인으로 넣는다. SVG 안의 var(--fg) 등이 사이트 테마를 따라간다.
+     사용: {{< svgfig src="그림.svg" narrow="그림-narrow.svg" title="제목" caption="설명, 수식 $x$ 가능" >}}
+     narrow(선택): 폭 600px 이하 화면에서 대신 보여 줄 세로 배치본 */ -}}
+{{- $src := .Get "src" -}}
+{{- $wide := .Page.Resources.Get $src -}}
+{{- if not $wide }}{{ errorf "svgfig: %q 파일을 %s 번들에서 찾지 못했습니다" $src .Page.File.Path }}{{ end -}}
+{{- $narrow := "" -}}
+{{- with .Get "narrow" }}{{ $narrow = $.Page.Resources.Get . }}{{ if not $narrow }}{{ errorf "svgfig: %q 파일을 찾지 못했습니다" . }}{{ end }}{{ end -}}
+<figure class="svgfig">
+  {{- with .Get "title" }}
+  <p class="svgfig-title">{{ $.Page.RenderString . }}</p>
+  {{- end }}
+  <div class="svgfig-img{{ if $narrow }} has-narrow{{ end }}">{{ $wide.Content | safeHTML }}</div>
+  {{- with $narrow }}
+  <div class="svgfig-img is-narrow">{{ .Content | safeHTML }}</div>
+  {{- end }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ $.Page.RenderString . }}</figcaption>
+  {{- end }}
+</figure>

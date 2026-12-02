@@ -11,7 +11,7 @@ draft: false
 aliases: ["/blog/proof-note/2026-07-04-galois-inequality-proof-note/"]
 ---
 
-[Q-Q Plot](/blog/foundations/probability-statistics/q-q-plot/) 글 **Theorem 1 (Galois 부등식)** 의 증명 전문이다. 임의의 $u \in (0,1)$, $x \in \mathbb{R}$에 대해
+[Q-Q Plot](/quant/foundations/probability-statistics/q-q-plot/) 글 **Theorem 1 (Galois 부등식)** 의 증명 전문이다. 임의의 $u \in (0,1)$, $x \in \mathbb{R}$에 대해
 
 $$\varphi(u) \le x \iff u \le F(x).$$
 

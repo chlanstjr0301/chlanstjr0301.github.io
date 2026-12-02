@@ -15,7 +15,7 @@ aliases: ["/blog/mathematics/statistics/2026-07-04-q-q-plot/"]
 
 우리가 통계학에서 시각화 파트를 다룰 때 Q-Q plot이라는 것을 배우곤 합니다. Q-Q plot에서 Q는 Quantile(분위수)에서 따온 것으로, 두 확률분포의 분위수를 서로 대응시켜 비교하는 시각적 분석 방법입니다. 아래 그림을 보겠습니다.
 
-{{< figure src="/img/posts/qq-plot/QQ-1.jpg" caption="Q-Q plot" class="center" >}}
+{{< svgfig src="qq-normal-vs-t.svg" narrow="qq-normal-vs-t-narrow.svg" title="정규분포 표본과 꼬리가 두꺼운 표본의 정규 Q-Q plot" caption=`각 패널은 표본 $n = 100$개를 정렬해 이론 분위수에 대응시킨 것이고, $\Phi$는 표준정규분포의 누적분포함수다. 점선은 1·3사분위수를 잇는 기준선이다. 정규분포 표본은 기준선 위에 거의 그대로 놓이지만, 꼬리가 두꺼운 표본은 왼쪽 끝이 기준선 아래로, 오른쪽 끝이 기준선 위로 벗어난다.` >}}
 
 도대체 이게 어떻다는 걸까요? 가운데 직선에서 멀어질수록 정규분포에서 멀어진다고 배웠는데, 구체적으로 이게 어떤 식으로 작동하는 걸까요? 이번 글에서는 Q-Q plot을 두 편에 걸쳐 아주 상세히 설명해 보겠습니다. 첫 번째 글에서는 Q-Q plot을 처음 체계화한 Wilk & Gnanadesikan (1968)을 따라가되, 그 바탕이 되는 수학적 기초까지 함께 정리해 봅니다. 또한 Q-Q plot을 하나의 검정통계량으로 수치화한 Filliben (1975)의 확률도 상관계수(PPCC) 검정까지 이어갑니다. 두 번째 글에서는 SciPy의 `probplot` 함수와 statsmodels의 `qqplot` 함수를 살펴보며 실제 구현 방법까지 다루어 보겠습니다.
 
@@ -46,9 +46,9 @@ $$\varphi(u) = \inf\{x \in \mathbb{R} : F(x) \ge u\}.$$
 즉 누적확률이 $u$ 이상이 되는 최초의 지점이다. $F$가 연속이고 순증가이면 $\varphi = F^{-1}$와 일치한다.
 {{< /def >}}
 
-직관적으로 단사가아니며 전사가 아닌 함수 $F$에서 다음과 같이 일반화 역함수가 작동한다.
+직관적으로 단사가 아니며 전사가 아닌 함수 $F$에서 다음과 같이 일반화 역함수가 작동한다.
 
-{{< figure src="/img/posts/qq-plot/QQ-1.jpg" caption="Edge Case" class="center" >}}
+{{< svgfig src="generalized-inverse.svg" narrow="generalized-inverse-narrow.svg" title="일반화 역함수 $\varphi(u) = \inf\{x : F(x) \ge u\}$가 고르는 점" caption=`굵은 반직선이 집합 $\{x : F(x) \ge u\}$이고, 그 왼쪽 끝점이 $\varphi(u)$다. (a) $F$가 평평하면 그 구간의 왼쪽 끝을 고른다. (b) $u_1$처럼 점프 안에 있으면 점프가 일어나는 지점을, $u_2$처럼 계단 높이와 같으면 그 계단의 왼쪽 끝을 고른다.` >}}
 
 이 정의가 실제로 쓸모 있으려면 다음 성질이 필요하다. 일반화 역함수에 관한 거의 모든 논증이 이 동치 하나로 환원된다.
 
@@ -62,7 +62,7 @@ $$\varphi(u) \le x \iff u \le F(x).$$
 
 **증명 스케치.** $A_u:=\{x\in\mathbb{R}:F(x)\ge u\}$로 놓는다. (1) $F$의 양끝 극한으로 $A_u$가 비어 있지 않고 아래로 유계임을 보여 $\varphi(u)=\inf A_u$의 존재를 확보하고, (2) $F$의 단조성으로 $A_u$가 위로 닫힌 집합임을 보인다. (3)–(4) $F$의 우연속성으로 $\inf$ 자체가 $A_u$에 속함을 보이면 (5) $A_u=[\varphi(u),\infty)$를 얻고, 이 구간 표현에서 동치가 바로 읽힌다.
 
-전체 6단계 증명: <a href="/blog/foundations/probability-statistics/galois-inequality/" target="_blank" rel="noopener">증명 노트 — Galois 부등식 ↗</a>
+전체 6단계 증명: <a href="/quant/foundations/probability-statistics/galois-inequality/" target="_blank" rel="noopener">증명 노트 — Galois 부등식 ↗</a>
 
 </details>
 

@@ -631,3 +631,16 @@ details.callout[open] > summary.callout-title { margin-bottom: .35em !important;
   .toc:hover a:hover, .toc:focus-within a:hover { color: var(--fg); }
   .toc:hover a.active, .toc:focus-within a.active { color: var(--accent); font-weight: 600; }
 }
+
+/* 인라인 SVG 그림(svgfig) — barchart와 같은 OpenAI 블로그 차트 형식. 색은 SVG 안에서 테마 변수를 따른다 */
+.post-content figure.svgfig { margin: 2em 0; padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.post-content .svgfig-title { font-size: 17px; font-weight: 600; line-height: 1.45; margin: 0 0 14px; color: var(--fg); }
+.post-content .svgfig-img svg { display: block; width: 100%; height: auto; }
+.post-content .svgfig-img.is-narrow { display: none; }
+.post-content figure.svgfig figcaption { margin-top: 14px; font-size: 13.5px; line-height: 1.65; }
+@media (max-width: 600px) {
+  .post-content figure.svgfig { padding: 16px 14px 14px; margin-left: -4px; margin-right: -4px; }
+  .post-content .svgfig-title { font-size: 15.5px; }
+  .post-content .svgfig-img.has-narrow { display: none; }
+  .post-content .svgfig-img.is-narrow { display: block; }
+}
