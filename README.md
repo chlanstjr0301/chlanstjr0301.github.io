@@ -72,7 +72,7 @@ layouts/
   _partials/           header, footer, card, breadcrumb, post-nav(시리즈·이전/다음), is-series, comments, scripts, cover-src
   _markup/             render-heading(# → h2, 제목 링크), render-image(그림 번호 캡션·지연 로딩), render-passthrough(수식 보호)
   home.rss.xml         홈 RSS (세 블로그 글만)
-  _shortcodes/         def, thm, cor, rmk (정의·정리 블록), cite (인용), barchart (막대 비교 차트), social
+  _shortcodes/         def, thm, cor, rmk (정의·정리 블록), cite (인용), barchart (막대 비교 차트), svgfig (테마 연동 SVG 그림)
 data/                  authors.toml(저자), refs.yaml(참고문헌), projects.yaml(Project 페이지)
 assets/js/site.js      테마 전환, 목차 강조, 코드 복사, 각주·수식·인용 미리보기, 검색, 조회수
 assets/css/            main.css, syntax.css
