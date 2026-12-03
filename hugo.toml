@@ -37,7 +37,7 @@ titleCaseStyle = "none"
   tag = "tags"
 
 [params]
-  description = "Be guided by beauty."
+  description = "퀀트 투자, 금융공학, 개발, 수학을 공부하며 남기는 기록"
   github = "https://github.com/chlanstjr0301"
   # 홈 '최근 포스트'·전체 글 목록에 모으는 섹션
   mainSections = ["dev", "quant", "investment", "math"]
